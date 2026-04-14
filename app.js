@@ -1,31 +1,28 @@
-//#SEGURIDADERP
 require('dotenv').config()
 const fastify = require('fastify')({ logger: true })
 
-// CORS para Angular
+// ✅ CORS con todos los métodos permitidos
 fastify.register(require('@fastify/cors'), {
-  origin: '*'
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS']
 })
 
-// USERS
 fastify.register(require('@fastify/http-proxy'), {
   upstream: 'http://localhost:3000',
   prefix: '/users',
-  rewritePrefix: '/users'
+  rewritePrefix: ''
 })
 
-// GROUPS
 fastify.register(require('@fastify/http-proxy'), {
   upstream: 'http://localhost:3001',
   prefix: '/groups',
-  rewritePrefix: '/groups'
+  rewritePrefix: ''
 })
 
-// TICKETS
 fastify.register(require('@fastify/http-proxy'), {
   upstream: 'http://localhost:3002',
   prefix: '/tickets',
-  rewritePrefix: '/tickets'
+  rewritePrefix: ''
 })
 
 fastify.listen({ port: 4000 }, () => {
